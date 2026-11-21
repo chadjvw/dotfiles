@@ -1,3 +1,6 @@
 .gitconfig
 .gitignore
 .config/homebrew/Brewfile
+{{ if eq .chezmoi.os "linux" -}}
+.profile
+{{ end -}}
