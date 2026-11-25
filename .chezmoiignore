@@ -21,6 +21,7 @@ darwin-*.sh
 {{ end -}}
 {{ if ne .chezmoi.os "linux" -}}
 .config/niri
+.config/hypr
 .config/gtk-3.0
 .config/gtk-4.0
 .config/qt5ct
@@ -43,6 +44,7 @@ linux-06-etserver.sh
 {{ end -}}
 {{ if and (eq .chezmoi.os "linux") (not .archlike) -}}
 .config/niri
+.config/hypr
 .config/ghostty
 .config/gtk-3.0
 .config/gtk-4.0

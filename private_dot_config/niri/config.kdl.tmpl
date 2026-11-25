@@ -9,10 +9,10 @@ input {
     }
 }
 
-output "DP-2" {
-    mode "5120x1440"
+output "Samsung Electric Company Odyssey G95NC HNTWC01756" {
+    mode "7680x2160@119.997"
 
-    scale 1
+    scale 1.2
 
     transform "normal"
 }
@@ -76,6 +76,11 @@ window-rule {
 
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"waterfox$"# title="^Picture-in-Picture$"
     open-floating true
 }
 
@@ -238,6 +243,7 @@ binds {
 
 debug {
   honor-xdg-activation-with-invalid-serial
+  keep-max-bpc-unchanged
 }
 
 {{ if and .theme.noctalia (lookPath "noctalia") -}}
