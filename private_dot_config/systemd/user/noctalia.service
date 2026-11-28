@@ -1,0 +1,12 @@
+[Unit]
+Description=Noctalia shell
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionPathExists=/usr/bin/noctalia
+
+[Service]
+ExecStart=/usr/bin/noctalia
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

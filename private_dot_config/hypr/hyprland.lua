@@ -17,7 +17,6 @@ hl.monitor({
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all") -- portals/screencast need this
-	hl.exec_cmd("noctalia")
 	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
 end)
 
@@ -167,3 +166,6 @@ hl.bind("CTRL + ALT + Delete", quit)
 b("SHIFT + P", function()
 	hl.timer(function() hl.dispatch(hl.dsp.dpms({ action = "disable" })) end, { timeout = 500, type = "oneshot" })
 end)
+
+-- For Noctalia Color templates (pcall: noctalia.lua only exists once noctalia has rendered it)
+pcall(function() require("noctalia").apply_theme() end)
