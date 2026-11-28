@@ -63,3 +63,9 @@ linux-30-tldr.sh
 {{ end -}}
 .gitconfig
 .gitignore
+{{ if not (lookPath "openrgb") -}}
+.config/OpenRGB
+.config/systemd/user/openrgb.service
+.config/systemd/user/graphical-session.target.wants/openrgb.service
+linux-08-openrgb.sh
+{{ end -}}

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Root OpenRGB server sets lights at boot; the session GUI autoconnects to it as a client.
+# Re-runs when these change: Standard {{ include "private_dot_config/OpenRGB/profiles/Standard.json" | sha256sum }}
+# Configuration {{ include "private_dot_config/OpenRGB/Configuration.json" | sha256sum }}
+# Christmas {{ include "private_dot_config/OpenRGB/profiles/Christmas.json" | sha256sum }}
+set -euo pipefail
+
+src=~/.config/OpenRGB
+sudo install -Dm644 "$src/profiles/Standard.json" /etc/openrgb/profiles/Standard.json
+sudo install -Dm644 "$src/profiles/Christmas.json" /etc/openrgb/profiles/Christmas.json
+sudo install -Dm644 "$src/Configuration.json" /etc/openrgb/Configuration.json
+
+sudo install -Dm644 /dev/stdin /etc/systemd/system/openrgb.service.d/profile.conf <<'EOS'
+[Service]
+ExecStart=
+ExecStart=/usr/bin/openrgb --server --config /etc/openrgb --profile Christmas
+EOS
+
+sudo systemctl daemon-reload
+sudo systemctl enable openrgb.service
+# Stop the GUI first so it doesn't hold the devices while the server detects them.
+systemctl --user stop openrgb.service || true
+sudo systemctl restart openrgb.service
+sleep 2
+systemctl --user start openrgb.service || true

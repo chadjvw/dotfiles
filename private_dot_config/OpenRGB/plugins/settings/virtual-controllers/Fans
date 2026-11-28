@@ -1,0 +1,204 @@
+{
+    "ctrl_zones": [
+        {
+            "controller": {
+                "description": "ASUS Aura USB Mainboard Device",
+                "location": "HID: /dev/hidraw0",
+                "name": "ASUS TUF GAMING X670E-PLUS WIFI",
+                "serial": "9876543210",
+                "vendor": "ASUS",
+                "version": "AULA3-AR32-0309"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 1,
+                "x": 40.0,
+                "y": 0.0
+            },
+            "zone_idx": 1
+        },
+        {
+            "controller": {
+                "description": "ASUS Aura USB Mainboard Device",
+                "location": "HID: /dev/hidraw0",
+                "name": "ASUS TUF GAMING X670E-PLUS WIFI",
+                "serial": "9876543210",
+                "vendor": "ASUS",
+                "version": "AULA3-AR32-0309"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 0,
+                "x": 0.0,
+                "y": 0.0
+            },
+            "zone_idx": 2
+        },
+        {
+            "controller": {
+                "description": "ASUS Aura USB Mainboard Device",
+                "location": "HID: /dev/hidraw0",
+                "name": "ASUS TUF GAMING X670E-PLUS WIFI",
+                "serial": "9876543210",
+                "vendor": "ASUS",
+                "version": "AULA3-AR32-0309"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 0,
+                "x": 0.0,
+                "y": 44.0
+            },
+            "zone_idx": 3
+        },
+        {
+            "controller": {
+                "description": "Razer Device, Black",
+                "location": "HID: /dev/hidraw9",
+                "name": "Razer Basilisk V3",
+                "serial": "PM2132H21301124       ",
+                "vendor": "Razer",
+                "version": "v1.0"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 0,
+                "x": 36.0,
+                "y": 1.0
+            },
+            "zone_idx": 2
+        },
+        {
+            "controller": {
+                "description": "Razer Device, Black",
+                "location": "HID: /dev/hidraw9",
+                "name": "Razer Basilisk V3",
+                "serial": "PM2132H21301124       ",
+                "vendor": "Razer",
+                "version": "v1.0"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 0,
+                "x": 40.0,
+                "y": 0.0
+            },
+            "zone_idx": 1
+        },
+        {
+            "controller": {
+                "description": "Razer Device, Black",
+                "location": "HID: /dev/hidraw9",
+                "name": "Razer Basilisk V3",
+                "serial": "PM2132H21301124       ",
+                "vendor": "Razer",
+                "version": "v1.0"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 0,
+                "x": 40.0,
+                "y": 4.0
+            },
+            "zone_idx": 0
+        },
+        {
+            "controller": {
+                "description": "ASUS Aura USB Mainboard Device",
+                "location": "HID: /dev/hidraw0",
+                "name": "ASUS TUF GAMING X670E-PLUS WIFI",
+                "serial": "9876543210",
+                "vendor": "ASUS",
+                "version": "AULA3-AR32-0309"
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 1,
+                "x": 22.0,
+                "y": 30.0
+            },
+            "zone_idx": 0
+        },
+        {
+            "controller": {
+                "description": "Kingston Fury Beast/Renegade DDR4/5 DRAM Device",
+                "location": "I2C: SMBus PIIX4 adapter port 0 at 0b00 (/dev/i2c-9), addresses [0x61,0x63]",
+                "name": "Kingston Fury DDR5 DRAM",
+                "serial": "",
+                "vendor": "Kingston",
+                "version": ""
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 1,
+                "x": 20.0,
+                "y": 7.0
+            },
+            "zone_idx": 0
+        },
+        {
+            "controller": {
+                "description": "Kingston Fury Beast/Renegade DDR4/5 DRAM Device",
+                "location": "I2C: SMBus PIIX4 adapter port 0 at 0b00 (/dev/i2c-9), addresses [0x61,0x63]",
+                "name": "Kingston Fury DDR5 DRAM",
+                "serial": "",
+                "vendor": "Kingston",
+                "version": ""
+            },
+            "custom_zone_name": "",
+            "settings": {
+                "custom_shape": null,
+                "led_spacing": 1,
+                "reverse": false,
+                "scale": 1.0,
+                "shape": 1,
+                "x": 21.0,
+                "y": 7.0
+            },
+            "zone_idx": 1
+        }
+    ],
+    "grid_settings": {
+        "auto_load": true,
+        "auto_register": true,
+        "grid_size": 1,
+        "h": 45,
+        "hide_members": false,
+        "show_bounds": true,
+        "show_grid": true,
+        "snap_to_grid": true,
+        "w": 45
+    }
+}
