@@ -60,13 +60,13 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
     [idle.behavior.screen-off]
     action = "screen_off"
-    enabled = true
+    enabled = false
     timeout = 600.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
     enabled = false
-    timeout = 1800.0
+    timeout = 14400.0
 
 [brightness]
 enable_ddcutil = true
