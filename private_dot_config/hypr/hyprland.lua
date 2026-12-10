@@ -11,13 +11,18 @@ hl.monitor({
 	position = "0x0",
 	scale = 1.2,
 	-- Fullscreen HDR apps switch to HDR automatically (0.55+). For HDR on the whole desktop, uncomment:
-	bitdepth = 10, cm = "hdr", sdrbrightness = 1.0, sdrsaturation = 1.0, sdr_max_luminance = 220,
+	bitdepth = 10, cm = "hdr", sdrbrightness = 0.8, sdrsaturation = 1.0, sdr_max_luminance = 180,
 })
 
 ---- AUTOSTART ----
+-- hyprsnow comes from mise (cargo backend); the shim works without mise on Hyprland's PATH
+local snow = "$HOME/.local/share/mise/shims/hyprsnow --intensity 4 --max-opacity 0.8"
+
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all") -- portals/screencast need this
 	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+	-- snow only Nov 25 - Dec 31 (MMDD 1125-1231)
+	hl.exec_cmd('[ "$(date +%m%d)" -ge 1125 ] && ' .. snow)
 end)
 
 ---- LOOK / LAYOUT (niri: gaps 16, focus ring 4, no border, no shadow, no rounding) ----
@@ -62,6 +67,11 @@ hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "default" })
 
 ---- WINDOW RULES ----
+-- Ignore apps asking to open maximized (browsers/Electron remember it); Mod+M still maximizes
+hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
+-- Dialogs that don't declare a parent window (so Hyprland tiles them)
+hl.window_rule({ match = { title = "^(Open|Save|Save As|Open File|Open Folder|Select.*|Choose.*|File Upload|Confirm.*|Preferences|Properties)$" }, float = true })
+hl.window_rule({ match = { class = "^(org\\.pulseaudio\\.pavucontrol|xdg-desktop-portal-gtk|xdg-desktop-portal-gnome|org\\.kde\\.polkit-kde-authentication-agent-1)$" }, float = true })
 hl.window_rule({ match = { class = "^dev\\.noctalia\\.Noctalia$" }, float = true, size = { 1080, 920 } })
 hl.window_rule({ match = { class = "firefox$", title = "^Picture-in-Picture$" }, float = true })
 hl.window_rule({ match = { class = "waterfox$", title = "^Picture-in-Picture$" }, float = true })
@@ -70,6 +80,7 @@ hl.window_rule({ match = { class = "waterfox$", title = "^Picture-in-Picture$" }
 b("T", hl.dsp.exec_cmd("ghostty"))
 b("Return", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 b("ALT + L", hl.dsp.exec_cmd("noctalia msg session lock"))
+b("SHIFT + S", hl.dsp.exec_cmd("pkill -x hyprsnow || " .. snow)) -- toggle snow
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { repeating = true })
