@@ -11,7 +11,7 @@ hl.monitor({
 	position = "0x0",
 	scale = 1.2,
 	-- Fullscreen HDR apps switch to HDR automatically (0.55+). For HDR on the whole desktop, uncomment:
-	bitdepth = 10, cm = "hdr", sdrbrightness = 0.8, sdrsaturation = 1.0, sdr_max_luminance = 180,
+	bitdepth = 10, cm = "hdr", sdrbrightness = 0.7, sdrsaturation = 1.0, sdr_max_luminance = 180,
 })
 
 ---- AUTOSTART ----
