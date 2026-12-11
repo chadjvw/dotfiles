@@ -16,7 +16,7 @@ hl.monitor({
 
 ---- AUTOSTART ----
 -- hyprsnow comes from mise (cargo backend); the shim works without mise on Hyprland's PATH
-local snow = "$HOME/.local/share/mise/shims/hyprsnow --intensity 4 --max-opacity 0.8"
+local snow = "$HOME/.local/share/mise/shims/hyprsnow --intensity 1 --max-opacity 0.6"
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all") -- portals/screencast need this
