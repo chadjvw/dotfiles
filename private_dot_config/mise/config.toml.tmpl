@@ -14,8 +14,9 @@ ruff = "latest"
 "npm:prettier" = "latest"
 "npm:@agentclientprotocol/claude-agent-acp" = "latest"
 "pypi:black" = "latest"
-"cargo:https://github.com/spinualexandru/hyprsnow" = "tag:v1.0.1"
-
+{{ if .archlike -}}
+"cargo:hyprsnow" = "latest"
+{{ end }}
 [settings]
 idiomatic_version_file_enable_tools = []
 
