@@ -11,13 +11,25 @@ RETENTION_WEEKS=12
 RETENTION_MONTHS=12
 RETENTION_YEARS=5
 
-# Cleanup on exit
-cleanup() {
-  if [ -f "$PID_FILE" ]; then
-    rm -f "$PID_FILE"
-  fi
+log() {
+  echo "$(date +"%Y-%m-%d %T")" "$@"
 }
-trap cleanup EXIT
+
+retry_in() {
+  date -v +"$1" +"%s" > "$TIMESTAMP_FILE"
+}
+
+cleanup() {
+  rm -f "$PID_FILE"
+}
+
+on_error() {
+  local rc=$?
+  log "ERROR: '$BASH_COMMAND' failed (exit $rc) at line $1." >&2
+  retry_in 30M
+  exit "$rc"
+}
+trap 'on_error $LINENO' ERR
 
 CheckForNetwork()
 {
@@ -70,59 +82,60 @@ fi
 CheckForNetwork
 
 echo $$ > $PID_FILE
+trap cleanup EXIT
 echo "$(date +"%Y-%m-%d %T")" "Backup start"
 
 export AWS_DEFAULT_REGION=us-west-2
-
-AWS_ACCESS_KEY_ID=$(security find-generic-password -s backup-restic-aws-access-key -w) || {
-  echo "$(date +"%Y-%m-%d %T")" "Failed to retrieve AWS access key from keychain."
-  exit 5
-}
-export AWS_ACCESS_KEY_ID
-
-AWS_SECRET_ACCESS_KEY=$(security find-generic-password -s backup-restic-aws-secret-key -w) || {
-  echo "$(date +"%Y-%m-%d %T")" "Failed to retrieve AWS secret key from keychain."
-  exit 5
-}
-export AWS_SECRET_ACCESS_KEY
 
 RESTIC_REPOSITORY='{{ .chezmoi.homeDir }}/.restic/repo'
 export RESTIC_REPOSITORY
 
 export RESTIC_PASSWORD_COMMAND='security find-generic-password -s backup-restic-password-local-repository -w'
 
+# Removes only stale locks (dead process or >30m old), e.g. from a run killed by sleep.
+/opt/homebrew/bin/restic unlock
+
 echo "$(date +"%Y-%m-%d %T")" "Starting local backup..."
 /opt/homebrew/bin/restic backup --verbose --tag launchctl $BACKUP_PATHS $BACKUP_EXCLUDES || rc=$?
 if [ "${rc:-0}" -ne 0 ] && [ "${rc:-0}" -ne 3 ]; then
-  echo "$(date +"%Y-%m-%d %T")" "ERROR: Local backup failed!"
+  echo "$(date +"%Y-%m-%d %T")" "ERROR: Local backup failed!" >&2
+  retry_in 30M
   exit 6
 fi
 
 echo "$(date +"%Y-%m-%d %T")" "Run forget and prune on local."
 /opt/homebrew/bin/restic forget --verbose --retry-lock 15s --cleanup-cache --tag launchctl --group-by "paths,tags" --keep-hourly 5 --keep-daily 3 --prune --max-unused 0 --max-repack-size 500M
 
-if [[ "${NETWORK_STATUS}" == "-UP-" ]]; then
-  RESTIC_REPOSITORY2=$(security find-generic-password -s backup-restic-remote-repository -w)
-  export RESTIC_REPOSITORY2
-
-  export RESTIC_PASSWORD_COMMAND2='security find-generic-password -s backup-restic-password-remote-repository -w'
-
-  echo "$(date +"%Y-%m-%d %T")" "Copy local snapshots to remote."
-  if ! /opt/homebrew/bin/restic copy --verbose --retry-lock 15s; then
-    echo "$(date +"%Y-%m-%d %T")" "WARNING: Failed to copy to remote repository."
-  else
-    RESTIC_REPOSITORY=$(security find-generic-password -s backup-restic-remote-repository -w)
-    export RESTIC_REPOSITORY
-
-    export RESTIC_PASSWORD_COMMAND='security find-generic-password -s backup-restic-password-remote-repository -w'
-
-    echo "$(date +"%Y-%m-%d %T")" "Run forget and prune on remote."
-    /opt/homebrew/bin/restic forget --verbose --retry-lock 15s --cleanup-cache --tag launchctl --group-by "paths,tags" --keep-hourly $RETENTION_HOURS --keep-daily $RETENTION_DAYS --keep-weekly $RETENTION_WEEKS --keep-monthly $RETENTION_MONTHS --keep-yearly $RETENTION_YEARS --prune
-  fi
-  echo "$(date -v +4H +"%s")" > $TIMESTAMP_FILE
-else
-  echo "$(date +"%Y-%m-%d %T")" "Network is $NETWORK_STATUS, skipping copy to remote." 
-  echo "$(date -v +2H +"%s")" > $TIMESTAMP_FILE
+if [[ "${NETWORK_STATUS}" != "-UP-" ]]; then
+  log "Network is $NETWORK_STATUS, skipping copy to remote."
+  retry_in 2H
+  exit 0
 fi
+
+# restic resolves credential_process itself and refreshes credentials during long runs.
+export AWS_PROFILE=cjv-personal
+if ! /opt/homebrew/bin/aws sts get-caller-identity >/dev/null; then
+  log "WARNING: Failed to get AWS credentials, skipping copy to remote." >&2
+  retry_in 2H
+  exit 0
+fi
+
+export RESTIC_FROM_REPOSITORY="$RESTIC_REPOSITORY"
+export RESTIC_FROM_PASSWORD_COMMAND="$RESTIC_PASSWORD_COMMAND"
+RESTIC_REPOSITORY=$(security find-generic-password -s backup-restic-remote-repository -w)
+export RESTIC_PASSWORD_COMMAND='security find-generic-password -s backup-restic-password-remote-repository -w'
+
+/opt/homebrew/bin/restic unlock
+
+log "Copy local snapshots to remote."
+if ! /opt/homebrew/bin/restic copy --verbose --retry-lock 15s; then
+  log "ERROR: Failed to copy to remote repository." >&2
+  retry_in 30M
+  exit 7
+fi
+
+log "Run forget and prune on remote."
+/opt/homebrew/bin/restic forget --verbose --retry-lock 15s --cleanup-cache --tag launchctl --group-by "paths,tags" --keep-hourly $RETENTION_HOURS --keep-daily $RETENTION_DAYS --keep-weekly $RETENTION_WEEKS --keep-monthly $RETENTION_MONTHS --keep-yearly $RETENTION_YEARS --prune
+retry_in 4H
 
 echo "$(date +"%Y-%m-%d %T")" "Backup finished successfully"

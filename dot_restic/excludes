@@ -179,5 +179,37 @@ $HOME/Library/LanguageModeling
 /Library/Application Support/Microsoft
 /Library/Application Support/Adobe
 /Library/Application Support/GarageBand
-*-wal
-*-shm
+$HOME/Library/CloudStorage
+$HOME/Library/Application Support/KiroCrewInternal/runtime.noindex
+$HOME/Library/Application Support/OneDrive/settings/ListSync
+/Volumes/ws/kiro-config/crew/models
+$HOME/.config/emacs/.local/straight
+$HOME/Library/Application Support/*/Profiles/*/storage/default/*/cache
+$HOME/Library/Application Support/*/Profiles/*/gmp-widevinecdm
+$HOME/.local/share/virtualenvs
+$HOME/Library/Application Support/kiro-cli/run
+$HOME/Library/Application Support/kiro-cli/node
+$HOME/Library/Application Support/kiro-cli/bun
+$HOME/Library/Application Support/zoom.us/CefPlugin
+$HOME/Library/Application Support/zoom.us/data/*_Cache
+$HOME/Library/Application Support/zoom.us/data/ZoomAppResource
+Service Worker/CacheStorage
+Service Worker/ScriptCache
+Code Cache
+GPUCache
+DawnGraphiteCache
+DawnWebGPUCache
+GraphiteDawnCache
+component_crx_cache
+$HOME/.omp/cache
+$HOME/.omp/natives
+$HOME/.local/share/pnpm
+$HOME/.local/share/uv
+$HOME/Library/Application Support/virtualenv
+.venv
+__pycache__
+$HOME/Library/Application Support/Vivaldi/*/Extensions
+$HOME/Library/Application Support/Vivaldi/WasmTtsEngine
+$HOME/.codex/.tmp
+$HOME/.claude/plugins/cache
+.unison/*.log.*.gz
