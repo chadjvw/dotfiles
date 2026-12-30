@@ -21,8 +21,8 @@ local snow = "$HOME/.local/share/mise/shims/hyprsnow --intensity 1 --max-opacity
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all") -- portals/screencast need this
 	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
-	-- snow only Nov 25 - Dec 31 (MMDD 1125-1231); `test` not `[`: exec reads a leading [...] as window rules
-	hl.exec_cmd('test "$(date +%m%d)" -ge 1125 && ' .. snow)
+	-- snow only Dec 20 - 25 (MMDD 1220-1225); `test` not `[`: exec reads a leading [...] as window rules
+	hl.exec_cmd('d=$(date +%m%d); test "$d" -ge 1220 && test "$d" -le 1225 && ' .. snow)
 end)
 
 ---- LOOK / LAYOUT (niri: gaps 16, focus ring 4, no border, no shadow, no rounding) ----
